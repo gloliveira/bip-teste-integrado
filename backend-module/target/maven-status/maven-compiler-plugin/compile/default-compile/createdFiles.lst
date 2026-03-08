@@ -1,0 +1,16 @@
+com\example\backend\controller\BeneficioController.class
+com\example\backend\entity\Beneficio.class
+com\example\backend\dto\ErrorResponse$FieldError.class
+com\example\backend\repository\BeneficioRepository.class
+com\example\backend\service\BeneficioServiceImpl.class
+com\example\backend\service\BeneficioService.class
+com\example\backend\BackendApplication.class
+com\example\backend\config\WebConfig.class
+com\example\backend\dto\ErrorResponse.class
+com\example\backend\exception\BeneficioNotFoundException.class
+com\example\backend\exception\GlobalExceptionHandler.class
+com\example\backend\dto\BeneficioResponse.class
+com\example\backend\dto\TransferenciaRequest.class
+com\example\backend\dto\BeneficioRequest.class
+com\example\backend\config\OpenApiConfig.class
+com\example\backend\exception\SaldoInsuficienteException.class

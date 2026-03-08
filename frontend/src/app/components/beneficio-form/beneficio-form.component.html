@@ -1,0 +1,90 @@
+<div class="container">
+  <div class="page-header">
+    <h1>{{ modoEdicao ? 'Editar Benefício' : 'Novo Benefício' }}</h1>
+    <a routerLink="/beneficios" class="btn btn-secondary">← Voltar</a>
+  </div>
+
+  <div *ngIf="carregando" class="loading">Carregando...</div>
+
+  <div *ngIf="mensagemErro" class="alert alert-error">{{ mensagemErro }}</div>
+
+  <form *ngIf="!carregando" [formGroup]="form" (ngSubmit)="salvar()" class="form-card" novalidate>
+
+    <!-- Nome -->
+    <div class="form-group">
+      <label for="nome" class="form-label">Nome <span class="required">*</span></label>
+      <input
+        id="nome"
+        type="text"
+        formControlName="nome"
+        class="form-input"
+        [class.is-invalid]="campoInvalido('nome') || erroServidor('nome')"
+        placeholder="Nome do benefício"
+      />
+      <div class="error-msg" *ngIf="campoInvalido('nome')">
+        <span *ngIf="nomeControl.errors?.['required']">O nome é obrigatório.</span>
+        <span *ngIf="nomeControl.errors?.['minlength']">O nome deve ter pelo menos 2 caracteres.</span>
+        <span *ngIf="nomeControl.errors?.['maxlength']">O nome deve ter no máximo 100 caracteres.</span>
+      </div>
+      <div class="error-msg" *ngIf="erroServidor('nome')">{{ erroServidor('nome') }}</div>
+    </div>
+
+    <!-- Descrição -->
+    <div class="form-group">
+      <label for="descricao" class="form-label">Descrição</label>
+      <textarea
+        id="descricao"
+        formControlName="descricao"
+        class="form-input"
+        [class.is-invalid]="campoInvalido('descricao') || erroServidor('descricao')"
+        placeholder="Descrição do benefício (opcional)"
+        rows="3"
+      ></textarea>
+      <div class="error-msg" *ngIf="campoInvalido('descricao')">
+        <span *ngIf="descricaoControl.errors?.['maxlength']">A descrição deve ter no máximo 255 caracteres.</span>
+      </div>
+    </div>
+
+    <!-- Valor -->
+    <div class="form-group">
+      <label for="valor" class="form-label">Valor (R$) <span class="required">*</span></label>
+      <input
+        id="valor"
+        type="number"
+        formControlName="valor"
+        class="form-input"
+        [class.is-invalid]="campoInvalido('valor') || erroServidor('valor')"
+        placeholder="0.00"
+        min="0"
+        step="0.01"
+      />
+      <div class="error-msg" *ngIf="campoInvalido('valor')">
+        <span *ngIf="valorControl.errors?.['required']">O valor é obrigatório.</span>
+        <span *ngIf="valorControl.errors?.['min']">O valor não pode ser negativo.</span>
+      </div>
+      <div class="error-msg" *ngIf="erroServidor('valor')">{{ erroServidor('valor') }}</div>
+    </div>
+
+    <!-- Ativo -->
+    <div class="form-group">
+      <label class="form-label">Status <span class="required">*</span></label>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" formControlName="ativo" [value]="true" /> Ativo
+        </label>
+        <label class="radio-label">
+          <input type="radio" formControlName="ativo" [value]="false" /> Inativo
+        </label>
+      </div>
+    </div>
+
+    <!-- Botões -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="salvando">
+        {{ salvando ? 'Salvando...' : (modoEdicao ? 'Atualizar' : 'Criar') }}
+      </button>
+      <a routerLink="/beneficios" class="btn btn-secondary">Cancelar</a>
+    </div>
+
+  </form>
+</div>

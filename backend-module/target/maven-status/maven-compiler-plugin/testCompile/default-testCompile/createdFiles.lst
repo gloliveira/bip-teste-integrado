@@ -1,0 +1,15 @@
+com\example\backend\controller\BeneficioControllerIntegrationTest$GetBeneficios.class
+com\example\backend\service\BeneficioServiceImplTest$Atualizar.class
+com\example\backend\service\BeneficioServiceImplTest$ListarTodos.class
+com\example\backend\service\BeneficioServiceImplTest$Criar.class
+com\example\backend\controller\BeneficioControllerIntegrationTest$GetBeneficioById.class
+com\example\backend\service\BeneficioServiceImplTest$BuscarPorId.class
+com\example\backend\controller\BeneficioControllerIntegrationTest$PostBeneficio.class
+com\example\backend\service\BeneficioServiceImplTest$Deletar.class
+com\example\backend\controller\BeneficioControllerIntegrationTest$PutBeneficio.class
+com\example\backend\controller\BeneficioControllerIntegrationTest.class
+com\example\backend\service\BeneficioServiceImplTest$Transferir.class
+com\example\backend\controller\BeneficioControllerIntegrationTest$DeleteBeneficio.class
+com\example\backend\controller\BeneficioControllerIntegrationTest$PostTransferencia.class
+com\example\backend\service\BeneficioServiceImplTest$ListarPorStatus.class
+com\example\backend\service\BeneficioServiceImplTest.class

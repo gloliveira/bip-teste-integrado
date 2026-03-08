@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Transferência entre Benefícios</h1>
+    <a routerLink="/beneficios" class="btn btn-secondary">← Voltar</a>
+  </div>
+
+  <div *ngIf="mensagemSucesso" class="alert alert-success">{{ mensagemSucesso }}</div>
+  <div *ngIf="mensagemErro" class="alert alert-error">{{ mensagemErro }}</div>
+
+  <div *ngIf="carregando" class="loading">Carregando benefícios...</div>
+
+  <form *ngIf="!carregando" [formGroup]="form" (ngSubmit)="transferir()" class="form-card" novalidate>
+
+    <!-- Aviso de IDs iguais -->
+    <div *ngIf="form.errors?.['idsIguais'] && form.touched" class="alert alert-error">
+      O benefício de origem e destino devem ser diferentes.
+    </div>
+
+    <!-- Origem -->
+    <div class="form-group">
+      <label for="fromId" class="form-label">Benefício de Origem <span class="required">*</span></label>
+      <select
+        id="fromId"
+        formControlName="fromId"
+        class="form-input"
+        [class.is-invalid]="campoInvalido('fromId')"
+      >
+        <option [ngValue]="null" disabled>Selecione o benefício de origem</option>
+        <option *ngFor="let b of beneficios" [ngValue]="b.id">
+          {{ b.nome }} — {{ formatarValor(b.valor) }} ({{ b.ativo ? 'Ativo' : 'Inativo' }})
+        </option>
+      </select>
+      <div class="error-msg" *ngIf="campoInvalido('fromId')">
+        <span *ngIf="fromIdControl.errors?.['required']">Selecione o benefício de origem.</span>
+      </div>
+    </div>
+
+    <!-- Destino -->
+    <div class="form-group">
+      <label for="toId" class="form-label">Benefício de Destino <span class="required">*</span></label>
+      <select
+        id="toId"
+        formControlName="toId"
+        class="form-input"
+        [class.is-invalid]="campoInvalido('toId')"
+      >
+        <option [ngValue]="null" disabled>Selecione o benefício de destino</option>
+        <option *ngFor="let b of beneficios" [ngValue]="b.id">
+          {{ b.nome }} — {{ formatarValor(b.valor) }} ({{ b.ativo ? 'Ativo' : 'Inativo' }})
+        </option>
+      </select>
+      <div class="error-msg" *ngIf="campoInvalido('toId')">
+        <span *ngIf="toIdControl.errors?.['required']">Selecione o benefício de destino.</span>
+      </div>
+    </div>
+
+    <!-- Valor -->
+    <div class="form-group">
+      <label for="amount" class="form-label">Valor a Transferir (R$) <span class="required">*</span></label>
+      <input
+        id="amount"
+        type="number"
+        formControlName="amount"
+        class="form-input"
+        [class.is-invalid]="campoInvalido('amount') || errosCampos['amount']"
+        placeholder="0.00"
+        min="0.01"
+        step="0.01"
+      />
+      <div class="error-msg" *ngIf="campoInvalido('amount')">
+        <span *ngIf="amountControl.errors?.['required']">O valor é obrigatório.</span>
+        <span *ngIf="amountControl.errors?.['min']">O valor deve ser maior que zero.</span>
+      </div>
+      <div class="error-msg" *ngIf="errosCampos['amount']">{{ errosCampos['amount'] }}</div>
+    </div>
+
+    <!-- Botões -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="transferindo">
+        {{ transferindo ? 'Transferindo...' : 'Realizar Transferência' }}
+      </button>
+      <a routerLink="/beneficios" class="btn btn-secondary">Cancelar</a>
+    </div>
+
+  </form>
+</div>

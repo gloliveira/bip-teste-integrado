@@ -1,0 +1,15 @@
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\entity\Beneficio.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\exception\GlobalExceptionHandler.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\service\BeneficioServiceImpl.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\dto\BeneficioResponse.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\repository\BeneficioRepository.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\exception\SaldoInsuficienteException.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\exception\BeneficioNotFoundException.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\config\WebConfig.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\service\BeneficioService.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\dto\BeneficioRequest.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\dto\TransferenciaRequest.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\BackendApplication.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\controller\BeneficioController.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\config\OpenApiConfig.java
+C:\dev\projeto\bip-teste-integrado\backend-module\src\main\java\com\example\backend\dto\ErrorResponse.java

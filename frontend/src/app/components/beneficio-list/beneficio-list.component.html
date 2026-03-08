@@ -1,0 +1,69 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Gerenciamento de Benefícios</h1>
+    <div class="header-actions">
+      <a routerLink="/beneficios/novo" class="btn btn-primary">+ Novo Benefício</a>
+      <a routerLink="/transferencia" class="btn btn-secondary">↔ Transferência</a>
+    </div>
+  </div>
+
+  <!-- Alertas -->
+  <div *ngIf="mensagemSucesso" class="alert alert-success">
+    {{ mensagemSucesso }}
+  </div>
+  <div *ngIf="mensagemErro" class="alert alert-error">
+    {{ mensagemErro }}
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <label for="filtroAtivo">Filtrar por status:</label>
+    <select id="filtroAtivo" [(ngModel)]="filtroAtivo" (change)="carregarBeneficios()" class="form-select">
+      <option value="">Todos</option>
+      <option value="true">Ativos</option>
+      <option value="false">Inativos</option>
+    </select>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="carregando" class="loading">
+    Carregando benefícios...
+  </div>
+
+  <!-- Tabela -->
+  <div *ngIf="!carregando">
+    <div *ngIf="beneficios.length === 0" class="empty-state">
+      Nenhum benefício encontrado.
+    </div>
+
+    <table *ngIf="beneficios.length > 0" class="tabela">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Descrição</th>
+          <th>Valor</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of beneficios">
+          <td>{{ b.id }}</td>
+          <td>{{ b.nome }}</td>
+          <td>{{ b.descricao || '-' }}</td>
+          <td class="valor">{{ formatarValor(b.valor) }}</td>
+          <td>
+            <span [class]="b.ativo ? 'badge badge-ativo' : 'badge badge-inativo'">
+              {{ b.ativo ? 'Ativo' : 'Inativo' }}
+            </span>
+          </td>
+          <td class="acoes">
+            <a [routerLink]="['/beneficios', b.id, 'editar']" class="btn btn-sm btn-edit">Editar</a>
+            <button (click)="deletar(b.id, b.nome)" class="btn btn-sm btn-delete">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
